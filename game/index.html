@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffb020'/%3E%3Ctext x='50' y='66' font-size='44' font-weight='900' text-anchor='middle' fill='%2308111f'%3EBA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand"><span id="brand-mark">BA</span>
+    <div><h1>BotArena</h1><p>Sealed-bid delivery duels · deterministic · replayable</p></div>
+  </div>
+  <nav id="tabs" aria-label="Screens">
+    <button data-view="arena" class="tab active">⚔ Arena</button>
+    <button data-view="replay" class="tab">↺ Replay</button>
+    <button data-view="league" class="tab">🏆 Leaderboard</button>
+    <button data-view="versions" class="tab">⇄ Version comparison</button>
+    <button data-view="developer" class="tab">&lt;/&gt; Developer</button>
+  </nav>
+</header>
+
+<main>
+  <section id="view-arena" class="view active">
+    <div id="arena-controls" class="panel controls"></div>
+    <div id="arena-stage"></div>
+    <div id="arena-log" class="panel"></div>
+  </section>
+
+  <section id="view-replay" class="view">
+    <div id="replay-controls" class="panel controls"></div>
+    <div id="replay-stage"></div>
+    <div id="replay-log" class="panel"></div>
+  </section>
+
+  <section id="view-league" class="view">
+    <div id="league-head" class="panel"></div>
+    <div id="league-table" class="panel"></div>
+    <div id="league-matrix" class="panel"></div>
+  </section>
+
+  <section id="view-versions" class="view">
+    <div id="versions-controls" class="panel controls"></div>
+    <div id="versions-stage"></div>
+    <div id="versions-changed" class="panel"></div>
+  </section>
+
+  <section id="view-developer" class="view">
+    <div id="developer-stage"></div>
+  </section>
+</main>
+
+<footer id="rules-strip">
+  <strong>Rules:</strong> 30 orders per leg · size 1–5 · ceiling 8–28 · cost 3/unit ·
+  each bot starts with 24 capacity · lowest valid bid wins · equal bids → seat 1 priority ·
+  winner earns bid − cost · sequence played twice with seats swapped · higher total wins.
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
